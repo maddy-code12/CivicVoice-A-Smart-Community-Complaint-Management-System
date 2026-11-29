@@ -1,9 +1,11 @@
 {
   "liveServer.settings.port": 5500,
+  "liveServer.settings.host": "localhost",
+  "task.allowAutomaticTasks": "on",
   "remote.autoForwardPorts": true,
   "remote.portsAttributes": {
     "5500": {
-      "label": "CivicVoice Web App",
+      "label": "CivicVoice",
       "onAutoForward": "openPreview"
     }
   }

@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start CivicVoice Local Server (Port 5500)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$l = New-Object System.Net.HttpListener; $l.Prefixes.Add('http://localhost:5500/'); try { $l.Prefixes.Add('http://civicvoice.local:5500/') } catch {}; try { $l.Start() } catch { Write-Host 'Port 5500 is already running at http://localhost:5500/ and http://civicvoice.local:5500/'; while($true){Start-Sleep 3600} }; Write-Host 'CivicVoice Server running at:'; Write-Host '  -> http://civicvoice.local:5500/'; Write-Host '  -> http://localhost:5500/'; while ($l.IsListening) { $ctx = $l.GetContext(); $p = $ctx.Request.Url.LocalPath.TrimStart('/'); if (!$p) { $p = 'index.html' }; $f = Join-Path (Get-Location) $p; if (Test-Path $f -PathType Leaf) { $b = [System.IO.File]::ReadAllBytes($f); $ctx.Response.ContentType = 'text/html; charset=utf-8'; $ctx.Response.ContentLength64 = $b.Length; $ctx.Response.OutputStream.Write($b, 0, $b.Length) } else { $ctx.Response.StatusCode = 404 }; $ctx.Response.Close() }"
+      ],
+      "isBackground": true,
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
